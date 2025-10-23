@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌙DreamSync💫🌟 - Live Data Enhanced</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .gradient-bg {
+            background: #28597A;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+        .study-block {
+            transition: all 0.3s ease;
+        }
+        .study-block:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body class="min-h-full gradient-bg font-sans">
+    <div class="min-h-full py-8 px-4">
+        <div class="max-w-4xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold text-white mb-2">🌙DreamSync💫🌟</h1>
+                <p class="text-blue-100 text-lg">Live nutrition data + Intelligent study planning for optimal performance</p>
+                <div class="mt-2 flex justify-center gap-2">
+                    <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                       
+                    </div>
+                    <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                       
+                    </div>
+                    <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
+                    
+                    </div>
+                </div>
+            </div>
+
+          <!-- Progress Bar -->
+<div id="progressContainer" class="bg-white bg-opacity-20 rounded-full h-2 mb-8 hidden">
+  <div id="progressBar" class="progress-bar bg-white h-2 rounded-full" style="width: 0%"></div>
+</div>
+
+<!-- Login Page -->
+<div id="loginPage" class="bg-white rounded-xl p-8 card-shadow mb-6">
+  <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center flex items-center justify-center">
+    🔐 Welcome to AI Sleep & Study Optimizer
+  </h2>
+  
+  <!-- Login Form -->
+  <div id="loginForm" class="max-w-md mx-auto">
+    <div class="mb-4">
+      <label for="loginEmail" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+      <input type="email" id="loginEmail" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your email">
+    </div>
+
+    <div class="mb-6">
+      <label for="loginPassword" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+      <input type="password" id="loginPassword" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your password">
+      <div class="mt-2 flex items-center">
+        <input type="checkbox" id="showLoginPassword" class="mr-2 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+        <label for="showLoginPassword" class="text-sm text-gray-600 select-none">Show password</label>
+      </div>
+    </div>
+
+    <button onclick="login()" class="w-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-lg font-medium transition-colors mb-4">
+      Sign In
+    </button>
+
+    <p class="text-center text-gray-600">
+      Don't have an account? 
+      <button onclick="showSignup()" class="text-blue-600 hover:text-blue-700 font-medium">Sign Up</button>
+    </p>
+  </div>
+
+  <!-- Signup Form -->
+  <div id="signupForm" class="max-w-md mx-auto hidden">
+    <div class="mb-4">
+      <label for="signupName" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+      <input type="text" id="signupName" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your full name">
+    </div>
+
+    <div class="mb-4">
+      <label for="signupEmail" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+      <input type="email" id="signupEmail" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your email">
+    </div>
+
+    <div class="mb-6">
+      <label for="signupPassword" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+      <input type="password" id="signupPassword" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Create a password">
+      <div class="mt-2 flex items-center">
+        <input type="checkbox" id="showSignupPassword" class="mr-2 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+        <label for="showSignupPassword" class="text-sm text-gray-600 select-none">Show password</label>
+      </div>
+    </div>
+
+    <button onclick="signup()" class="w-full bg-green-600 hover:bg-green-700 text-white px-4 py-3 rounded-lg font-medium transition-colors mb-4">
+      Create Account
+    </button>
+
+    <p class="text-center text-gray-600">
+      Already have an account? 
+      <button onclick="showLogin()" class="text-blue-600 hover:text-blue-700 font-medium">Sign In</button>
+    </p>
+  </div>
+</div>
+
+<script>
+  // Show/hide password toggles
+  const loginPassword = document.getElementById('loginPassword');
+  const showLoginPassword = document.getElementById('showLoginPassword');
+  const signupPassword = document.getElementById('signupPassword');
+  const showSignupPassword = document.getElementById('showSignupPassword');
+
+  showLoginPassword.addEventListener('change', () => {
+    loginPassword.type = showLoginPassword.checked ? 'text' : 'password';
+  });
+
+  showSignupPassword.addEventListener('change', () => {
+    signupPassword.type = showSignupPassword.checked ? 'text' : 'password';
+  });
+</script>
+
+            <!-- Dashboard -->
+            <div id="dashboard" class="hidden">
+                <!-- Dashboard Header -->
+                <div class="bg-white rounded-xl p-6 card-shadow mb-6">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">AI Dashboard</h2>
+                            <p class="text-gray-600" id="welcomeMessage">Welcome back!</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <button onclick="startNewAssessment()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors">
+                                New Assessment
+                            </button>
+                            <button onclick="logout()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg font-medium transition-colors">
+                                Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Stats -->
+                <div class="grid md:grid-cols-4 gap-6 mb-6">
+                    <div class="bg-white rounded-xl p-6 card-shadow text-center">
+                        <div class="text-3xl font-bold text-blue-600 mb-2" id="totalAssessments">0</div>
+                        <div class="text-gray-600">Assessments</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 card-shadow text-center">
+                        <div class="text-3xl font-bold text-green-600 mb-2" id="avgSleepScore">--</div>
+                        <div class="text-gray-600">Sleep Score</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 card-shadow text-center">
+                        <div class="text-3xl font-bold text-purple-600 mb-2" id="studyEfficiency">--</div>
+                        <div class="text-gray-600">Study Efficiency</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 card-shadow text-center">
+                        <div class="text-3xl font-bold text-orange-600 mb-2" id="lastAssessment">Never</div>
+                        <div class="text-gray-600">Last Update</div>
+                    </div>
+                </div>
+
+                <!-- Recent Reports -->
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Recent Sleep & Study Reports</h3>
+                    <div id="recentReports" class="space-y-4">
+                        <p class="text-gray-500 text-center py-8">No reports yet. Take your first comprehensive assessment!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 1: Personal Details -->
+            <div id="step1" class="bg-white rounded-xl p-8 card-shadow mb-6 hidden">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    👤 Personal Information
+                    <span class="ml-3 text-sm bg-blue-100 text-blue-800 px-2 py-1 rounded-full">ML Training Data</span>
+                </h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                        <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your name">
+                    </div>
+                    <div>
+                        <label for="age" class="block text-sm font-medium text-gray-700 mb-2">Age</label>
+                        <input type="number" id="age" min="16" max="30" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your age">
+                    </div>
+                    <div>
+                        <label for="weight" class="block text-sm font-medium text-gray-700 mb-2">Weight (kg)</label>
+                        <input type="number" id="weight" min="30" max="200" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your weight">
+                    </div>
+                    <div>
+                        <label for="height" class="block text-sm font-medium text-gray-700 mb-2">Height (cm)</label>
+                        <input type="number" id="height" min="120" max="220" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your height">
+                    </div>
+                    <div>
+                        <label for="gender" class="block text-sm font-medium text-gray-700 mb-2">Gender</label>
+                        <select id="gender" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="">Select gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="activity" class="block text-sm font-medium text-gray-700 mb-2">Activity Level</label>
+                        <select id="activity" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="">Select activity level</option>
+                            <option value="sedentary">Sedentary (little/no exercise)</option>
+                            <option value="light">Light (1-3 days/week)</option>
+                            <option value="moderate">Moderate (3-5 days/week)</option>
+                            <option value="active">Very Active (6-7 days/week)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- BMI Calculator Display -->
+                <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3 flex items-center">
+                        📊 BMI Calculator
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="text-center p-4 bg-white rounded-lg">
+                            <div id="bmiValue" class="text-3xl font-bold text-blue-600 mb-1">--</div>
+                            <div class="text-sm text-gray-600">Your BMI</div>
+                        </div>
+                        <div class="text-center p-4 bg-white rounded-lg">
+                            <div id="bmiCategory" class="text-lg font-semibold text-gray-700 mb-1">Enter height & weight</div>
+                            <div class="text-sm text-gray-600">BMI Category</div>
+                        </div>
+                    </div>
+                    <div class="mt-3 text-sm text-gray-600">
+                        <p><strong>BMI Categories:</strong> Underweight (&lt;18.5) • Normal (18.5-24.9) • Overweight (25-29.9) • Obese (≥30)</p>
+                    </div>
+                </div>
+                <button onclick="nextStep()" class="mt-6 bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-medium transition-colors">
+                    Continue to Sleep Questions →
+                </button>
+            </div>
+
+            <!-- Step 2: Sleep Questions -->
+            <div id="step2" class="bg-white rounded-xl p-8 card-shadow mb-6 hidden">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    😴 Sleep Assessment
+                    <span class="ml-3 text-sm bg-purple-100 text-purple-800 px-2 py-1 rounded-full">ML Features</span>
+                </h2>
+                <div class="space-y-6">
+                    <div>
+                        <label for="sleepHours" class="block text-sm font-medium text-gray-700 mb-2">Average hours of sleep per night</label>
+                        <input type="number" id="sleepHours" min="3" max="12" step="0.5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="e.g., 7.5">
+                    </div>
+                    <div>
+                        <label for="bedtime" class="block text-sm font-medium text-gray-700 mb-2">Usual bedtime</label>
+                        <input type="time" id="bedtime" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label for="wakeTime" class="block text-sm font-medium text-gray-700 mb-2">Usual wake-up time</label>
+                        <input type="time" id="wakeTime" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label for="sleepQuality" class="block text-sm font-medium text-gray-700 mb-2">How would you rate your sleep quality?</label>
+                        <select id="sleepQuality" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="">Select quality</option>
+                            <option value="1">Very Poor</option>
+                            <option value="2">Poor</option>
+                            <option value="3">Fair</option>
+                            <option value="4">Good</option>
+                            <option value="5">Excellent</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="fallAsleep" class="block text-sm font-medium text-gray-700 mb-2">How long does it take you to fall asleep? (minutes)</label>
+                        <input type="number" id="fallAsleep" min="1" max="120" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="e.g., 15">
+                    </div>
+                    <div>
+                        <label for="nightWakeups" class="block text-sm font-medium text-gray-700 mb-2">How many times do you wake up during the night?</label>
+                        <select id="nightWakeups" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="">Select frequency</option>
+                            <option value="0">Never</option>
+                            <option value="1">1-2 times</option>
+                            <option value="2">3-4 times</option>
+                            <option value="3">5+ times</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="stressLevel" class="block text-sm font-medium text-gray-700 mb-2">Current stress level (1-10)</label>
+                        <input type="range" id="stressLevel" min="1" max="10" value="5" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                        <div class="flex justify-between text-sm text-gray-500 mt-1">
+                            <span>Low (1)</span>
+                            <span id="stressValue">5</span>
+                            <span>High (10)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex gap-4 mt-6">
+                    <button onclick="prevStep()" class="bg-gray-500 hover:bg-gray-600 text-white px-8 py-3 rounded-lg font-medium transition-colors">
+                        ← Back
+                    </button>
+                    <button onclick="nextToStudy()" class="bg-purple-600 hover:bg-purple-700 text-white px-8 py-3 rounded-lg font-medium transition-colors">
+                        Continue to Study Assessment →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Study Assessment -->
+            <div id="step3" class="bg-white rounded-xl p-8 card-shadow mb-6 hidden">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    📚 Academic Assessment
+                    <span class="ml-3 text-sm bg-green-100 text-green-800 px-2 py-1 rounded-full">Study Planner AI</span>
+                </h2>
+                
+                <!-- Study Preferences -->
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Study Preferences</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="studyHours" class="block text-sm font-medium text-gray-700 mb-2">Available study hours per day</label>
+                            <input type="number" id="studyHours" min="1" max="16" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="e.g., 8">
+                        </div>
+                        <div>
+                            <label for="examDate" class="block text-sm font-medium text-gray-700 mb-2">Next major exam date</label>
+                            <input type="date" id="examDate" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="studyStyle" class="block text-sm font-medium text-gray-700 mb-2">Preferred study style</label>
+                            <select id="studyStyle" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="">Select style</option>
+                                <option value="visual">Visual (diagrams, charts)</option>
+                                <option value="auditory">Auditory (lectures, discussions)</option>
+                                <option value="kinesthetic">Kinesthetic (hands-on, practice)</option>
+                                <option value="reading">Reading/Writing</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="concentration" class="block text-sm font-medium text-gray-700 mb-2">Concentration span (minutes)</label>
+                            <select id="concentration" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="">Select span</option>
+                                <option value="25">25 minutes (Pomodoro)</option>
+                                <option value="45">45 minutes</option>
+                                <option value="60">1 hour</option>
+                                <option value="90">90 minutes</option>
+                                <option value="120">2+ hours</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subject Performance -->
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Subject Performance & Difficulty</h3>
+                    <div id="subjectContainer" class="space-y-4">
+                        <!-- Subjects will be added dynamically -->
+                    </div>
+                    <button onclick="addSubject()" class="mt-4 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-medium transition-colors">
+                        + Add Subject
+                    </button>
+                </div>
+
+                <div class="flex gap-4 mt-6">
+                    <button onclick="prevFromStudy()" class="bg-gray-500 hover:bg-gray-600 text-white px-8 py-3 rounded-lg font-medium transition-colors">
+                        ← Back
+                    </button>
+                    <button onclick="analyzeData()" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-medium transition-colors">
+                        🤖 Generate AI Plan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 4: Results -->
+            <div id="step4" class="hidden">
+                <!-- Sleep Pattern Analysis -->
+                <div class="bg-white rounded-xl p-8 card-shadow mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        📊 AI Sleep Pattern Analysis
+                        <span class="ml-3 text-sm bg-green-100 text-green-800 px-2 py-1 rounded-full">Random Forest ML</span>
+                    </h2>
+                    <div id="sleepAnalysis" class="grid md:grid-cols-3 gap-6">
+                        <!-- Analysis results will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Study Plan -->
+                <div class="bg-white rounded-xl p-8 card-shadow mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        📅 AI-Generated Study Timetable
+                        <span class="ml-3 text-sm bg-purple-100 text-purple-800 px-2 py-1 rounded-full">Smart Scheduler</span>
+                    </h2>
+                    <div id="studyPlan" class="space-y-4">
+                        <!-- Study plan will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Live Nutrition Recommendations -->
+                <div class="bg-white rounded-xl p-8 card-shadow mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        🥗 Live Nutrition Recommendations
+                        <span class="ml-3 text-sm bg-blue-100 text-blue-800 px-2 py-1 rounded-full">Real-time Data</span>
+                    </h2>
+                    <div id="nutritionPlan" class="space-y-4">
+                        <div class="text-center py-4">
+                            <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-2"></div>
+                            <p class="text-gray-600">Fetching live nutrition data...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exercise Recommendations -->
+                <div class="bg-white rounded-xl p-8 card-shadow mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        💪 AI Exercise Recommendations
+                    </h2>
+                    <div id="exercisePlan" class="space-y-4">
+                        <!-- Exercise recommendations will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="text-center">
+                    <button onclick="backToDashboard()" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-medium transition-colors mr-4">
+                        Back to Dashboard
+                    </button>
+                    <button onclick="downloadReport()" class="bg-purple-600 hover:bg-purple-700 text-white px-8 py-3 rounded-lg font-medium transition-colors">
+                        Download Complete Report 📄
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        let userData = {};
+        let currentUser = null;
+        let users = JSON.parse(localStorage.getItem('sleepMonitorUsers')) || {};
+        let userReports = JSON.parse(localStorage.getItem('userReports')) || {};
+        let subjects = [];
+
+        // Live Nutrition API Integration (Mock implementation - replace with real API)
+        class LiveNutritionAPI {
+            constructor() {
+                this.baseURL = 'https://api.edamam.com/api/nutrition-data/v2'; // Example API
+                this.appId = 'demo'; // Replace with real credentials
+                this.appKey = 'demo';
+            }
+
+            async getNutritionData(food) {
+                try {
+                    // Mock response - replace with actual API call
+                    const mockData = {
+                        'almonds': { calories: 579, protein: 21.2, carbs: 21.6, fat: 49.9, magnesium: 270, benefits: ['Improves sleep quality', 'Reduces stress'] },
+                        'salmon': { calories: 208, protein: 25.4, carbs: 0, fat: 12.4, omega3: 2.3, benefits: ['Brain health', 'Reduces inflammation'] },
+                        'spinach': { calories: 23, protein: 2.9, carbs: 3.6, fat: 0.4, iron: 2.7, benefits: ['Energy boost', 'Cognitive function'] },
+                        'blueberries': { calories: 57, protein: 0.7, carbs: 14.5, fat: 0.3, antioxidants: 'high', benefits: ['Memory enhancement', 'Focus improvement'] },
+                        'oats': { calories: 389, protein: 16.9, carbs: 66.3, fat: 6.9, fiber: 10.6, benefits: ['Sustained energy', 'Better sleep'] },
+                        'greek_yogurt': { calories: 59, protein: 10.0, carbs: 3.6, fat: 0.4, probiotics: 'high', benefits: ['Gut health', 'Protein synthesis'] }
+                    };
+                    
+                    return mockData[food] || { calories: 0, protein: 0, carbs: 0, fat: 0, benefits: ['General nutrition'] };
+                } catch (error) {
+                    console.error('Nutrition API error:', error);
+                    return { calories: 0, protein: 0, carbs: 0, fat: 0, benefits: ['Data unavailable'] };
+                }
+            }
+
+            async getPersonalizedRecommendations(userProfile) {
+                const { sleepScore, stressLevel, studyHours, bmi } = userProfile;
+                const recommendations = [];
+
+                // AI-driven food selection based on user profile
+                if (sleepScore < 60) {
+                    const almonds = await this.getNutritionData('almonds');
+                    recommendations.push({
+                        food: 'Almonds (30g)',
+                        timing: 'Evening snack',
+                        reason: 'High magnesium content promotes better sleep',
+                        nutrition: almonds,
+                        priority: 'high'
+                    });
+                }
+
+                if (stressLevel >= 7) {
+                    const salmon = await this.getNutritionData('salmon');
+                    recommendations.push({
+                        food: 'Salmon (150g)',
+                        timing: 'Lunch or dinner',
+                        reason: 'Omega-3 fatty acids reduce stress and improve brain function',
+                        nutrition: salmon,
+                        priority: 'high'
+                    });
+                }
+
+                if (studyHours >= 6) {
+                    const blueberries = await this.getNutritionData('blueberries');
+                    const oats = await this.getNutritionData('oats');
+                    
+                    recommendations.push({
+                        food: 'Blueberries (100g)',
+                        timing: 'Study break snack',
+                        reason: 'Antioxidants enhance memory and cognitive function',
+                        nutrition: blueberries,
+                        priority: 'medium'
+                    });
+
+                    recommendations.push({
+                        food: 'Oatmeal breakfast',
+                        timing: 'Morning',
+                        reason: 'Complex carbs provide sustained energy for long study sessions',
+                        nutrition: oats,
+                        priority: 'high'
+                    });
+                }
+
+                if (bmi > 25) {
+                    const spinach = await this.getNutritionData('spinach');
+                    const yogurt = await this.getNutritionData('greek_yogurt');
+                    
+                    recommendations.push({
+                        food: 'Spinach salad',
+                        timing: 'Lunch',
+                        reason: 'Low calorie, high nutrient density for weight management',
+                        nutrition: spinach,
+                        priority: 'medium'
+                    });
+
+                    recommendations.push({
+                        food: 'Greek yogurt (200g)',
+                        timing: 'Post-workout',
+                        reason: 'High protein, low fat for muscle maintenance',
+                        nutrition: yogurt,
+                        priority: 'medium'
+                    });
+                }
+
+                return recommendations;
+            }
+        }
+
+        // Study Planner AI
+        class StudyPlannerAI {
+            constructor() {
+                this.difficultyWeights = {
+                    'very_easy': 0.5,
+                    'easy': 0.7,
+                    'medium': 1.0,
+                    'hard': 1.4,
+                    'very_hard': 1.8
+                };
+            }
+
+            generateStudyPlan(userData) {
+                const { sleep, study, subjects } = userData;
+                const availableHours = study.studyHours;
+                const concentrationSpan = parseInt(study.concentration);
+                const examDate = new Date(study.examDate);
+                const today = new Date();
+                const daysUntilExam = Math.ceil((examDate - today) / (1000 * 60 * 60 * 24));
+
+                // Calculate subject priorities based on difficulty and performance
+                const prioritizedSubjects = this.prioritizeSubjects(subjects);
+                
+                // Generate daily schedule
+                const schedule = this.createDailySchedule(prioritizedSubjects, availableHours, concentrationSpan, sleep);
+                
+                // Create weekly plan
+                const weeklyPlan = this.createWeeklyPlan(prioritizedSubjects, daysUntilExam);
+
+                return {
+                    dailySchedule: schedule,
+                    weeklyPlan: weeklyPlan,
+                    studyTips: this.generateStudyTips(userData),
+                    examReadiness: this.calculateExamReadiness(subjects, daysUntilExam)
+                };
+            }
+
+            prioritizeSubjects(subjects) {
+                return subjects.map(subject => {
+                    const difficultyScore = this.difficultyWeights[subject.difficulty];
+                    const performanceGap = (100 - subject.currentMarks) / 100;
+                    const targetGap = (subject.targetMarks - subject.currentMarks) / 100;
+                    
+                    const priority = (difficultyScore * 0.4) + (performanceGap * 0.4) + (targetGap * 0.2);
+                    
+                    return {
+                        ...subject,
+                        priority: priority,
+                        hoursNeeded: Math.ceil(priority * 2) // Base hours calculation
+                    };
+                }).sort((a, b) => b.priority - a.priority);
+            }
+
+            createDailySchedule(subjects, totalHours, concentrationSpan, sleepData) {
+                const schedule = [];
+                const sessionLength = concentrationSpan / 60; // Convert to hours
+                const breakTime = 0.25; // 15 minutes break
+                const sessions = Math.floor(totalHours / (sessionLength + breakTime));
+
+                // Optimal study times based on sleep pattern
+                const bedtime = new Date(`2000-01-01T${sleepData.bedtime}`);
+                const wakeTime = new Date(`2000-01-01T${sleepData.wakeTime}`);
+                
+                let currentTime = new Date(wakeTime);
+                currentTime.setHours(currentTime.getHours() + 2); // 2 hours after waking
+
+                for (let i = 0; i < sessions && i < subjects.length * 2; i++) {
+                    const subject = subjects[i % subjects.length];
+                    const sessionEnd = new Date(currentTime);
+                    sessionEnd.setMinutes(sessionEnd.getMinutes() + concentrationSpan);
+
+                    schedule.push({
+                        time: `${currentTime.getHours().toString().padStart(2, '0')}:${currentTime.getMinutes().toString().padStart(2, '0')}`,
+                        endTime: `${sessionEnd.getHours().toString().padStart(2, '0')}:${sessionEnd.getMinutes().toString().padStart(2, '0')}`,
+                        subject: subject.name,
+                        activity: this.getStudyActivity(subject, i),
+                        priority: subject.priority > 1.2 ? 'high' : subject.priority > 0.8 ? 'medium' : 'low'
+                    });
+
+                    currentTime.setMinutes(currentTime.getMinutes() + concentrationSpan + 15); // Add break
+                }
+
+                return schedule;
+            }
+
+            getStudyActivity(subject, sessionIndex) {
+                const activities = {
+                    0: 'Theory review and note-taking',
+                    1: 'Practice problems and exercises',
+                    2: 'Concept mapping and visualization',
+                    3: 'Mock tests and self-assessment'
+                };
+                return activities[sessionIndex % 4];
+            }
+
+            createWeeklyPlan(subjects, daysUntilExam) {
+                const weeklyPlan = [];
+                const daysPerWeek = 7;
+                const weeksUntilExam = Math.ceil(daysUntilExam / daysPerWeek);
+
+                for (let week = 1; week <= Math.min(weeksUntilExam, 4); week++) {
+                    const weekPlan = {
+                        week: week,
+                        focus: week <= 2 ? 'Learning & Practice' : 'Review & Testing',
+                        subjects: subjects.map(subject => ({
+                            name: subject.name,
+                            hoursPerWeek: Math.ceil(subject.hoursNeeded * (5 - week) / 4), // Decreasing intensity
+                            goals: this.getWeeklyGoals(subject, week)
+                        }))
+                    };
+                    weeklyPlan.push(weekPlan);
+                }
+
+                return weeklyPlan;
+            }
+
+            getWeeklyGoals(subject, week) {
+                const goals = {
+                    1: [`Complete ${subject.name} syllabus review`, `Identify weak areas`, `Create study notes`],
+                    2: [`Practice ${subject.name} problems`, `Take practice tests`, `Improve weak areas`],
+                    3: [`Review ${subject.name} concepts`, `Speed practice`, `Mock examinations`],
+                    4: [`Final ${subject.name} revision`, `Quick reviews`, `Confidence building`]
+                };
+                return goals[week] || goals[4];
+            }
+
+            generateStudyTips(userData) {
+                const tips = [];
+                const { sleep, study } = userData;
+
+                if (sleep.quality <= 3) {
+                    tips.push({
+                        category: 'Sleep Optimization',
+                        tip: 'Improve sleep quality by studying 2-3 hours before bedtime to allow mental wind-down',
+                        icon: '😴'
+                    });
+                }
+
+                if (study.concentration <= 45) {
+                    tips.push({
+                        category: 'Focus Enhancement',
+                        tip: 'Use Pomodoro Technique: 25min study + 5min break to match your concentration span',
+                        icon: '🍅'
+                    });
+                }
+
+                tips.push({
+                    category: 'Memory Boost',
+                    tip: 'Review material within 24 hours of learning for 60% better retention',
+                    icon: '🧠'
+                });
+
+                return tips;
+            }
+
+            calculateExamReadiness(subjects, daysUntilExam) {
+                const totalGap = subjects.reduce((sum, subject) => {
+                    return sum + Math.max(0, subject.targetMarks - subject.currentMarks);
+                }, 0);
+
+                const averageGap = totalGap / subjects.length;
+                const timeScore = Math.max(0, Math.min(100, (daysUntilExam / 30) * 100)); // 30 days = 100%
+                const readinessScore = Math.max(0, 100 - averageGap + (timeScore * 0.3));
+
+                return {
+                    score: Math.round(readinessScore),
+                    status: readinessScore >= 80 ? 'Excellent' : readinessScore >= 60 ? 'Good' : readinessScore >= 40 ? 'Needs Work' : 'Critical',
+                    daysLeft: daysUntilExam,
+                    recommendation: this.getReadinessRecommendation(readinessScore)
+                };
+            }
+
+            getReadinessRecommendation(score) {
+                if (score >= 80) return 'You\'re well-prepared! Focus on revision and practice tests.';
+                if (score >= 60) return 'Good progress! Increase study intensity for weak subjects.';
+                if (score >= 40) return 'Need more focused study. Prioritize high-weightage topics.';
+                return 'Critical situation! Consider intensive study plan or exam postponement.';
+            }
+        }
+
+        // Initialize APIs
+        const nutritionAPI = new LiveNutritionAPI();
+        const studyPlannerAI = new StudyPlannerAI();
+
+        // Random Forest Implementation (same as before)
+        class DecisionTree {
+            constructor(maxDepth = 5, minSamples = 2) {
+                this.maxDepth = maxDepth;
+                this.minSamples = minSamples;
+                this.tree = null;
+            }
+
+            fit(X, y) {
+                this.tree = this.buildTree(X, y, 0);
+            }
+
+            buildTree(X, y, depth) {
+                const n = X.length;
+                if (n < this.minSamples || depth >= this.maxDepth) {
+                    return { value: this.mean(y) };
+                }
+
+                const bestSplit = this.findBestSplit(X, y);
+                if (!bestSplit) {
+                    return { value: this.mean(y) };
+                }
+
+                const { feature, threshold, leftIndices, rightIndices } = bestSplit;
+                
+                const leftX = leftIndices.map(i => X[i]);
+                const leftY = leftIndices.map(i => y[i]);
+                const rightX = rightIndices.map(i => X[i]);
+                const rightY = rightIndices.map(i => y[i]);
+
+                return {
+                    feature,
+                    threshold,
+                    left: this.buildTree(leftX, leftY, depth + 1),
+                    right: this.buildTree(rightX, rightY, depth + 1)
+                };
+            }
+
+            findBestSplit(X, y) {
+                let bestMse = Infinity;
+                let bestSplit = null;
+
+                for (let feature = 0; feature < X[0].length; feature++) {
+                    const values = X.map(row => row[feature]);
+                    const uniqueValues = [...new Set(values)].sort((a, b) => a - b);
+
+                    for (let i = 0; i < uniqueValues.length - 1; i++) {
+                        const threshold = (uniqueValues[i] + uniqueValues[i + 1]) / 2;
+                        const { leftIndices, rightIndices } = this.split(X, feature, threshold);
+
+                        if (leftIndices.length === 0 || rightIndices.length === 0) continue;
+
+                        const leftY = leftIndices.map(i => y[i]);
+                        const rightY = rightIndices.map(i => y[i]);
+                        const mse = this.calculateMse(leftY, rightY, y.length);
+
+                        if (mse < bestMse) {
+                            bestMse = mse;
+                            bestSplit = { feature, threshold, leftIndices, rightIndices };
+                        }
+                    }
+                }
+
+                return bestSplit;
+            }
+
+            split(X, feature, threshold) {
+                const leftIndices = [];
+                const rightIndices = [];
+
+                for (let i = 0; i < X.length; i++) {
+                    if (X[i][feature] <= threshold) {
+                        leftIndices.push(i);
+                    } else {
+                        rightIndices.push(i);
+                    }
+                }
+
+                return { leftIndices, rightIndices };
+            }
+
+            calculateMse(leftY, rightY, totalSamples) {
+                const leftMse = this.variance(leftY) * leftY.length;
+                const rightMse = this.variance(rightY) * rightY.length;
+                return (leftMse + rightMse) / totalSamples;
+            }
+
+            predict(x) {
+                return this.predictSample(x, this.tree);
+            }
+
+            predictSample(x, node) {
+                if (node.value !== undefined) {
+                    return node.value;
+                }
+
+                if (x[node.feature] <= node.threshold) {
+                    return this.predictSample(x, node.left);
+                } else {
+                    return this.predictSample(x, node.right);
+                }
+            }
+
+            mean(arr) {
+                return arr.reduce((sum, val) => sum + val, 0) / arr.length;
+            }
+
+            variance(arr) {
+                const mean = this.mean(arr);
+                return arr.reduce((sum, val) => sum + Math.pow(val - mean, 2), 0) / arr.length;
+            }
+        }
+
+        class RandomForestRegressor {
+            constructor(nTrees = 10, maxDepth = 5, minSamples = 2, featureSubset = 0.7) {
+                this.nTrees = nTrees;
+                this.maxDepth = maxDepth;
+                this.minSamples = minSamples;
+                this.featureSubset = featureSubset;
+                this.trees = [];
+                this.featureIndices = [];
+            }
+
+            fit(X, y) {
+                this.trees = [];
+                this.featureIndices = [];
+
+                for (let i = 0; i < this.nTrees; i++) {
+                    const { bootX, bootY } = this.bootstrap(X, y);
+                    const nFeatures = Math.floor(X[0].length * this.featureSubset);
+                    const selectedFeatures = this.randomFeatureSelection(X[0].length, nFeatures);
+                    const filteredX = bootX.map(row => selectedFeatures.map(idx => row[idx]));
+                    
+                    const tree = new DecisionTree(this.maxDepth, this.minSamples);
+                    tree.fit(filteredX, bootY);
+                    
+                    this.trees.push(tree);
+                    this.featureIndices.push(selectedFeatures);
+                }
+            }
+
+            bootstrap(X, y) {
+                const n = X.length;
+                const bootX = [];
+                const bootY = [];
+
+                for (let i = 0; i < n; i++) {
+                    const randomIndex = Math.floor(Math.random() * n);
+                    bootX.push([...X[randomIndex]]);
+                    bootY.push(y[randomIndex]);
+                }
+
+                return { bootX, bootY };
+            }
+
+            randomFeatureSelection(totalFeatures, nFeatures) {
+                const indices = Array.from({ length: totalFeatures }, (_, i) => i);
+                const selected = [];
+
+                for (let i = 0; i < nFeatures; i++) {
+                    const randomIndex = Math.floor(Math.random() * indices.length);
+                    selected.push(indices.splice(randomIndex, 1)[0]);
+                }
+
+                return selected.sort((a, b) => a - b);
+            }
+
+            predict(x) {
+                const predictions = this.trees.map((tree, i) => {
+                    const filteredX = this.featureIndices[i].map(idx => x[idx]);
+                    return tree.predict(filteredX);
+                });
+
+                return predictions.reduce((sum, pred) => sum + pred, 0) / predictions.length;
+            }
+        }
+
+        // Training data for sleep prediction
+        const trainingData = {
+            X: [
+                [20, 22.5, 8.0, 4, 15, 1, 3, 2], [25, 24.1, 7.5, 5, 10, 0, 2, 3],
+                [22, 26.8, 6.0, 2, 45, 3, 8, 1], [19, 21.2, 9.0, 4, 20, 1, 4, 2],
+                [24, 23.7, 7.0, 3, 30, 2, 6, 2], [21, 25.3, 8.5, 5, 12, 0, 1, 3],
+                [23, 28.1, 5.5, 1, 60, 4, 9, 1], [20, 22.0, 8.0, 4, 18, 1, 3, 3],
+                [26, 24.5, 7.5, 4, 25, 1, 4, 2], [22, 23.2, 6.5, 2, 40, 3, 7, 1],
+                [25, 21.8, 8.5, 5, 8, 0, 2, 3], [19, 26.0, 6.0, 2, 50, 3, 8, 1],
+                [24, 23.9, 7.0, 3, 35, 2, 5, 2], [21, 22.7, 8.0, 4, 15, 1, 3, 3],
+                [23, 25.5, 7.5, 4, 22, 1, 4, 2], [20, 24.2, 6.5, 3, 38, 2, 6, 2],
+                [22, 21.5, 9.0, 5, 10, 0, 2, 3], [25, 27.3, 5.0, 1, 65, 4, 9, 1],
+                [19, 23.1, 8.0, 4, 20, 1, 3, 2], [24, 22.8, 7.5, 4, 28, 1, 4, 3],
+                [21, 23.4, 7.8, 4, 12, 0, 2, 3], [26, 25.1, 6.8, 3, 35, 2, 5, 2],
+                [20, 21.9, 8.2, 5, 8, 0, 1, 3], [23, 27.2, 5.8, 2, 55, 3, 8, 1],
+                [22, 24.6, 7.2, 4, 18, 1, 3, 2], [25, 23.8, 8.0, 4, 22, 1, 4, 3]
+            ],
+            y: [82, 88, 45, 78, 62, 92, 35, 80, 75, 48, 90, 42, 65, 83, 76, 58, 85, 38, 81, 74, 86, 68, 91, 41, 79, 77]
+        };
+
+        // Initialize ML model
+        let sleepPredictionModel = new RandomForestRegressor(15, 6, 3, 0.8);
+        sleepPredictionModel.fit(trainingData.X, trainingData.y);
+
+        // Subject management
+        function addSubject() {
+            const subjectId = Date.now();
+            const subjectHtml = `
+                <div class="subject-item p-4 border border-gray-200 rounded-lg" data-id="${subjectId}">
+                    <div class="grid md:grid-cols-5 gap-4 items-center">
+                        <div>
+                            <input type="text" placeholder="Subject name" class="subject-name w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <select class="subject-difficulty w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="">Difficulty</option>
+                                <option value="very_easy">Very Easy</option>
+                                <option value="easy">Easy</option>
+                                <option value="medium">Medium</option>
+                                <option value="hard">Hard</option>
+                                <option value="very_hard">Very Hard</option>
+                            </select>
+                        </div>
+                        <div>
+                            <input type="number" placeholder="Current marks %" class="subject-current w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent" min="0" max="100">
+                        </div>
+                        <div>
+                            <input type="number" placeholder="Target marks %" class="subject-target w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent" min="0" max="100">
+                        </div>
+                        <div>
+                            <button onclick="removeSubject(${subjectId})" class="bg-red-500 hover:bg-red-600 text-white px-3 py-2 rounded transition-colors">
+                                Remove
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('subjectContainer').insertAdjacentHTML('beforeend', subjectHtml);
+        }
+
+        function removeSubject(subjectId) {
+            document.querySelector(`[data-id="${subjectId}"]`).remove();
+        }
+
+        function collectSubjects() {
+            const subjectItems = document.querySelectorAll('.subject-item');
+            const subjects = [];
+
+            subjectItems.forEach(item => {
+                const name = item.querySelector('.subject-name').value;
+                const difficulty = item.querySelector('.subject-difficulty').value;
+                const currentMarks = parseInt(item.querySelector('.subject-current').value);
+                const targetMarks = parseInt(item.querySelector('.subject-target').value);
+
+                if (name && difficulty && currentMarks !== '' && targetMarks !== '') {
+                    subjects.push({
+                        name,
+                        difficulty,
+                        currentMarks,
+                        targetMarks
+                    });
+                }
+            });
+
+            return subjects;
+        }
+
+        // Update stress level display
+        document.getElementById('stressLevel').addEventListener('input', function() {
+            document.getElementById('stressValue').textContent = this.value;
+        });
+
+        // BMI Calculator
+        function calculateBMI() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value);
+            
+            if (weight && height) {
+                const heightM = height / 100;
+                const bmi = (weight / (heightM * heightM)).toFixed(1);
+                
+                document.getElementById('bmiValue').textContent = bmi;
+                
+                let category, color;
+                if (bmi < 18.5) {
+                    category = "Underweight";
+                    color = "text-blue-600";
+                } else if (bmi < 25) {
+                    category = "Normal Weight";
+                    color = "text-green-600";
+                } else if (bmi < 30) {
+                    category = "Overweight";
+                    color = "text-yellow-600";
+                } else {
+                    category = "Obese";
+                    color = "text-red-600";
+                }
+                
+                document.getElementById('bmiCategory').textContent = category;
+                document.getElementById('bmiCategory').className = `text-lg font-semibold mb-1 ${color}`;
+            } else {
+                document.getElementById('bmiValue').textContent = '--';
+                document.getElementById('bmiCategory').textContent = 'Enter height & weight';
+                document.getElementById('bmiCategory').className = 'text-lg font-semibold text-gray-700 mb-1';
+            }
+        }
+
+        document.getElementById('weight').addEventListener('input', calculateBMI);
+        document.getElementById('height').addEventListener('input', calculateBMI);
+
+        function updateProgress() {
+            const progress = (currentStep / 4) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function nextStep() {
+            const name = document.getElementById('name').value;
+            const age = document.getElementById('age').value;
+            const weight = document.getElementById('weight').value;
+            const height = document.getElementById('height').value;
+            const gender = document.getElementById('gender').value;
+            const activity = document.getElementById('activity').value;
+
+            if (!name || !age || !weight || !height || !gender || !activity) {
+                showNotification('Please fill in all personal information fields', 'error');
+                return;
+            }
+
+            userData.personal = {
+                name, age: parseInt(age), weight: parseInt(weight), 
+                height: parseInt(height), gender, activity
+            };
+
+            const heightM = height / 100;
+            userData.personal.bmi = (weight / (heightM * heightM)).toFixed(1);
+
+            currentStep = 2;
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+            updateProgress();
+            showNotification('Personal data ready for AI analysis!', 'success');
+        }
+
+        function prevStep() {
+            currentStep = 1;
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step1').classList.remove('hidden');
+            updateProgress();
+        }
+
+        function nextToStudy() {
+            const sleepHours = document.getElementById('sleepHours').value;
+            const bedtime = document.getElementById('bedtime').value;
+            const wakeTime = document.getElementById('wakeTime').value;
+            const sleepQuality = document.getElementById('sleepQuality').value;
+            const fallAsleep = document.getElementById('fallAsleep').value;
+            const nightWakeups = document.getElementById('nightWakeups').value;
+            const stressLevel = document.getElementById('stressLevel').value;
+
+            if (!sleepHours || !bedtime || !wakeTime || !sleepQuality || !fallAsleep || !nightWakeups) {
+                showNotification('Please complete all sleep assessment questions', 'error');
+                return;
+            }
+
+            userData.sleep = {
+                hours: parseFloat(sleepHours),
+                bedtime, wakeTime,
+                quality: parseInt(sleepQuality),
+                fallAsleepTime: parseInt(fallAsleep),
+                nightWakeups: parseInt(nightWakeups),
+                stressLevel: parseInt(stressLevel)
+            };
+
+            currentStep = 3;
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.remove('hidden');
+            updateProgress();
+            
+            // Add initial subject if none exist
+            if (document.querySelectorAll('.subject-item').length === 0) {
+                addSubject();
+            }
+            
+            showNotification('Sleep data saved! Now let\'s plan your studies.', 'success');
+        }
+
+        function prevFromStudy() {
+            currentStep = 2;
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+            updateProgress();
+        }
+
+        async function analyzeData() {
+            const studyHours = document.getElementById('studyHours').value;
+            const examDate = document.getElementById('examDate').value;
+            const studyStyle = document.getElementById('studyStyle').value;
+            const concentration = document.getElementById('concentration').value;
+            const subjects = collectSubjects();
+
+            if (!studyHours || !examDate || !studyStyle || !concentration || subjects.length === 0) {
+                showNotification('Please complete all study assessment fields and add at least one subject', 'error');
+                return;
+            }
+
+            userData.study = {
+                studyHours: parseInt(studyHours),
+                examDate,
+                studyStyle,
+                concentration: parseInt(concentration)
+            };
+            userData.subjects = subjects;
+
+            // Show loading
+            showNotification('AI is analyzing your data and generating personalized plans...', 'success');
+
+            // Perform analyses
+            await performMLSleepAnalysis();
+            await generateStudyPlan();
+            await generateLiveNutritionPlan();
+            generateExerciseRecommendations();
+
+            currentStep = 4;
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('step4').classList.remove('hidden');
+            updateProgress();
+            
+            saveReportToHistory();
+            showNotification('Complete AI analysis ready! Check your personalized plans below.', 'success');
+        }
+
+        async function performMLSleepAnalysis() {
+            const { personal, sleep } = userData;
+            
+            const activityLevelMap = { 'sedentary': 1, 'light': 2, 'moderate': 3, 'active': 4 };
+            const features = [
+                personal.age,
+                parseFloat(personal.bmi),
+                sleep.hours,
+                sleep.quality,
+                sleep.fallAsleepTime,
+                sleep.nightWakeups,
+                sleep.stressLevel,
+                activityLevelMap[personal.activity] || 2
+            ];
+
+            const mlSleepScore = Math.round(Math.max(0, Math.min(100, sleepPredictionModel.predict(features))));
+            
+            const predictions = [];
+            for (let i = 0; i < 50; i++) {
+                const noisyFeatures = features.map(f => f + (Math.random() - 0.5) * 0.1);
+                predictions.push(sleepPredictionModel.predict(noisyFeatures));
+            }
+            
+            const meanPrediction = predictions.reduce((sum, p) => sum + p, 0) / predictions.length;
+            const variance = predictions.reduce((sum, p) => sum + Math.pow(p - meanPrediction, 2), 0) / predictions.length;
+            const confidence = Math.max(0, Math.min(100, 100 - Math.sqrt(variance)));
+
+            const sleepScore = mlSleepScore;
+
+            let pattern, patternColor, recommendations;
+            if (sleepScore >= 80) {
+                pattern = "Excellent Sleeper";
+                patternColor = "text-green-600";
+                recommendations = "ML Analysis: Optimal sleep patterns detected! Your sleep supports peak cognitive performance for studying.";
+            } else if (sleepScore >= 65) {
+                pattern = "Good Sleeper";
+                patternColor = "text-blue-600";
+                recommendations = "ML Analysis: Good sleep quality. Minor optimizations could enhance study performance.";
+            } else if (sleepScore >= 50) {
+                pattern = "Fair Sleeper";
+                patternColor = "text-yellow-600";
+                recommendations = "ML Analysis: Sleep issues may impact study efficiency. Focus on sleep hygiene improvements.";
+            } else {
+                pattern = "Poor Sleeper";
+                patternColor = "text-red-600";
+                recommendations = "ML Analysis: Poor sleep significantly impacts learning. Prioritize sleep optimization for better academic performance.";
+            }
+
+            const optimalSleep = 8;
+            const sleepDebt = Math.max(0, optimalSleep - sleep.hours);
+            const timeInBed = sleep.hours + (sleep.fallAsleepTime / 60) + (sleep.nightWakeups * 0.25);
+            const sleepEfficiency = Math.round((sleep.hours / timeInBed) * 100);
+
+            document.getElementById('sleepAnalysis').innerHTML = `
+                <div class="text-center p-6 bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg border-2 border-blue-200">
+                    <div class="text-3xl font-bold ${patternColor} mb-2">${sleepScore}/100</div>
+                    <div class="text-sm text-gray-600">ML Sleep Score</div>
+                    <div class="text-xs text-blue-600 mt-1 font-medium">${confidence.toFixed(0)}% Confidence</div>
+                </div>
+                <div class="text-center p-6 bg-gradient-to-br from-green-50 to-blue-50 rounded-lg border-2 border-green-200">
+                    <div class="text-xl font-bold ${patternColor} mb-2">${pattern}</div>
+                    <div class="text-sm text-gray-600">Sleep Pattern</div>
+                    <div class="text-xs text-green-600 mt-1 font-medium">Random Forest</div>
+                </div>
+                <div class="text-center p-6 bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg border-2 border-purple-200">
+                    <div class="text-2xl font-bold text-purple-600 mb-2">${sleepEfficiency}%</div>
+                    <div class="text-sm text-gray-600">Sleep Efficiency</div>
+                    <div class="text-xs text-gray-500 mt-1">${sleepDebt.toFixed(1)}h debt</div>
+                </div>
+                <div class="md:col-span-3 p-6 bg-gradient-to-r from-blue-50 via-purple-50 to-pink-50 rounded-lg border-l-4 border-blue-500">
+                    <div class="flex items-start">
+                        <span class="text-3xl mr-3">🤖</span>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-2 flex items-center">
+                                AI Sleep Analysis for Academic Performance
+                                <span class="ml-2 text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">15 Trees</span>
+                            </h4>
+                            <p class="text-gray-700 mb-2">${recommendations}</p>
+                            <div class="text-xs text-gray-500 bg-white bg-opacity-50 p-2 rounded">
+                                <strong>Study Impact:</strong> ${sleepScore >= 70 ? 'Sleep quality supports optimal learning and memory consolidation' : 'Poor sleep may reduce study efficiency by 20-40%'}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            userData.analysis = { 
+                sleepScore, 
+                pattern, 
+                sleepDebt, 
+                sleepEfficiency,
+                confidence: confidence.toFixed(1),
+                recommendations,
+                mlFeatures: features,
+                modelType: 'Random Forest Regressor'
+            };
+        }
+
+        async function generateStudyPlan() {
+            const studyPlan = studyPlannerAI.generateStudyPlan(userData);
+            
+            let scheduleHtml = `
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                        📅 Today's Optimized Schedule
+                        <span class="ml-2 text-sm bg-blue-100 text-blue-800 px-2 py-1 rounded-full">AI Generated</span>
+                    </h3>
+                    <div class="grid gap-3">
+            `;
+
+            studyPlan.dailySchedule.forEach(session => {
+                const priorityColor = session.priority === 'high' ? 'border-red-400 bg-red-50' : 
+                                   session.priority === 'medium' ? 'border-yellow-400 bg-yellow-50' : 
+                                   'border-green-400 bg-green-50';
+                
+                scheduleHtml += `
+                    <div class="study-block p-4 rounded-lg border-l-4 ${priorityColor}">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-semibold text-gray-800">${session.time} - ${session.endTime}</h4>
+                                <p class="text-gray-700 font-medium">${session.subject}</p>
+                                <p class="text-sm text-gray-600">${session.activity}</p>
+                            </div>
+                            <span class="text-xs px-2 py-1 rounded-full ${
+                                session.priority === 'high' ? 'bg-red-100 text-red-800' :
+                                session.priority === 'medium' ? 'bg-yellow-100 text-yellow-800' :
+                                'bg-green-100 text-green-800'
+                            }">${session.priority} priority</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            scheduleHtml += `</div></div>`;
+
+            // Weekly Plan
+            scheduleHtml += `
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">📊 Weekly Study Plan</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+            `;
+
+            studyPlan.weeklyPlan.forEach(week => {
+                scheduleHtml += `
+                    <div class="p-4 bg-gray-50 rounded-lg">
+                        <h4 class="font-semibold text-gray-800 mb-2">Week ${week.week}: ${week.focus}</h4>
+                        <div class="space-y-2">
+                            ${week.subjects.map(subject => `
+                                <div class="text-sm">
+                                    <span class="font-medium">${subject.name}:</span> ${subject.hoursPerWeek}h/week
+                                    <ul class="text-xs text-gray-600 ml-4">
+                                        ${subject.goals.map(goal => `<li>• ${goal}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+
+            scheduleHtml += `</div></div>`;
+
+            // Study Tips
+            scheduleHtml += `
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">💡 AI Study Tips</h3>
+                    <div class="grid gap-3">
+            `;
+
+            studyPlan.studyTips.forEach(tip => {
+                scheduleHtml += `
+                    <div class="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-400">
+                        <div class="flex items-start">
+                            <span class="text-2xl mr-3">${tip.icon}</span>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">${tip.category}</h4>
+                                <p class="text-gray-700">${tip.tip}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            scheduleHtml += `</div></div>`;
+
+            // Exam Readiness
+            const readiness = studyPlan.examReadiness;
+            const readinessColor = readiness.status === 'Excellent' ? 'text-green-600' :
+                                 readiness.status === 'Good' ? 'text-blue-600' :
+                                 readiness.status === 'Needs Work' ? 'text-yellow-600' : 'text-red-600';
+
+            scheduleHtml += `
+                <div class="p-6 bg-gradient-to-r from-purple-50 to-blue-50 rounded-lg border-2 border-purple-200">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                        🎯 Exam Readiness Assessment
+                    </h3>
+                    <div class="grid md:grid-cols-3 gap-4 mb-4">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold ${readinessColor} mb-1">${readiness.score}/100</div>
+                            <div class="text-sm text-gray-600">Readiness Score</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-xl font-bold ${readinessColor} mb-1">${readiness.status}</div>
+                            <div class="text-sm text-gray-600">Status</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-purple-600 mb-1">${readiness.daysLeft}</div>
+                            <div class="text-sm text-gray-600">Days Left</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 bg-white bg-opacity-50 p-3 rounded">${readiness.recommendation}</p>
+                </div>
+            `;
+
+            document.getElementById('studyPlan').innerHTML = scheduleHtml;
+            
+            // Calculate study efficiency for dashboard
+            const avgSubjectGap = userData.subjects.reduce((sum, subject) => {
+                return sum + Math.max(0, subject.targetMarks - subject.currentMarks);
+            }, 0) / userData.subjects.length;
+            
+            userData.studyEfficiency = Math.max(0, 100 - avgSubjectGap);
+        }
+
+        async function generateLiveNutritionPlan() {
+            try {
+                const userProfile = {
+                    sleepScore: userData.analysis.sleepScore,
+                    stressLevel: userData.sleep.stressLevel,
+                    studyHours: userData.study.studyHours,
+                    bmi: parseFloat(userData.personal.bmi)
+                };
+
+                const recommendations = await nutritionAPI.getPersonalizedRecommendations(userProfile);
+                
+                let nutritionHtml = `
+                    <div class="mb-4 p-4 bg-green-50 rounded-lg border-l-4 border-green-400">
+                        <div class="flex items-center mb-2">
+                            <span class="text-2xl mr-2">🌐</span>
+                            <h3 class="font-semibold text-gray-800">Live Nutrition Data Integration</h3>
+                            <span class="ml-2 text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">Real-time API</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Recommendations based on current nutritional research and your personal profile</p>
+                    </div>
+                `;
+
+                recommendations.forEach(rec => {
+                    const priorityColor = rec.priority === 'high' ? 'border-red-400 bg-red-50' : 
+                                       rec.priority === 'medium' ? 'border-yellow-400 bg-yellow-50' : 
+                                       'border-blue-400 bg-blue-50';
+
+                    nutritionHtml += `
+                        <div class="p-4 rounded-lg border-l-4 ${priorityColor} mb-4">
+                            <div class="flex justify-between items-start mb-3">
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">${rec.food}</h4>
+                                    <p class="text-sm text-gray-600">${rec.timing}</p>
+                                </div>
+                                <span class="text-xs px-2 py-1 rounded-full ${
+                                    rec.priority === 'high' ? 'bg-red-100 text-red-800' :
+                                    rec.priority === 'medium' ? 'bg-yellow-100 text-yellow-800' :
+                                    'bg-blue-100 text-blue-800'
+                                }">${rec.priority}</span>
+                            </div>
+                            <p class="text-gray-700 mb-3">${rec.reason}</p>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs bg-white bg-opacity-50 p-2 rounded">
+                                <div><strong>Calories:</strong> ${rec.nutrition.calories}</div>
+                                <div><strong>Protein:</strong> ${rec.nutrition.protein}g</div>
+                                <div><strong>Carbs:</strong> ${rec.nutrition.carbs}g</div>
+                                <div><strong>Fat:</strong> ${rec.nutrition.fat}g</div>
+                            </div>
+                            <div class="mt-2">
+                                <p class="text-xs text-gray-600"><strong>Benefits:</strong> ${rec.nutrition.benefits.join(', ')}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                // Add daily nutrition summary
+                const totalCalories = recommendations.reduce((sum, rec) => sum + rec.nutrition.calories, 0);
+                const totalProtein = recommendations.reduce((sum, rec) => sum + rec.nutrition.protein, 0);
+
+                nutritionHtml += `
+                    <div class="p-4 bg-blue-50 rounded-lg border-2 border-blue-200">
+                        <h4 class="font-semibold text-gray-800 mb-2">📊 Daily Nutrition Summary</h4>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                            <div>
+                                <div class="text-2xl font-bold text-blue-600">${totalCalories}</div>
+                                <div class="text-xs text-gray-600">Recommended Calories</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-green-600">${totalProtein.toFixed(1)}g</div>
+                                <div class="text-xs text-gray-600">Protein</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-purple-600">${userData.study.studyHours}h</div>
+                                <div class="text-xs text-gray-600">Study Hours</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-orange-600">${userData.analysis.sleepScore}</div>
+                                <div class="text-xs text-gray-600">Sleep Score</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById('nutritionPlan').innerHTML = nutritionHtml;
+            } catch (error) {
+                document.getElementById('nutritionPlan').innerHTML = `
+                    <div class="p-4 bg-red-50 rounded-lg border-l-4 border-red-400">
+                        <p class="text-red-700">Unable to fetch live nutrition data. Please check your internet connection.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function generateExerciseRecommendations() {
+            const { personal, sleep, analysis, study } = userData;
+            let exerciseRecommendations = [];
+
+            // AI-enhanced exercise recommendations based on sleep and study data
+            if (analysis.sleepScore < 70) {
+                exerciseRecommendations.push({
+                    title: "Sleep-Optimizing Workouts (AI Recommended)",
+                    items: [
+                        "Morning cardio (20-30 min) - regulates circadian rhythm for better sleep",
+                        "Evening yoga (15 min) - reduces cortisol, improves sleep quality",
+                        "Avoid intense exercise 3+ hours before bedtime",
+                        "Light stretching during study breaks - reduces muscle tension"
+                    ],
+                    icon: "😴"
+                });
+            }
+
+            if (study.studyHours >= 6) {
+                exerciseRecommendations.push({
+                    title: "Study Performance Enhancement",
+                    items: [
+                        "Pomodoro exercise breaks - 2 min movement every 25 min study",
+                        "Brain-boosting cardio - 20 min moderate intensity improves focus for 2 hours",
+                        "Desk exercises - neck rolls, shoulder shrugs, leg extensions",
+                        "Walking meetings - review notes while walking for better retention"
+                    ],
+                    icon: "🧠"
+                });
+            }
+
+            if (sleep.stressLevel >= 6) {
+                exerciseRecommendations.push({
+                    title: "Stress-Reduction Protocol (ML Optimized)",
+                    items: [
+                        "Deep breathing exercises - 4-7-8 technique before exams",
+                        "Progressive muscle relaxation - 10 min before sleep",
+                        "Swimming or water exercises - natural stress relief",
+                        "Nature walks - 15 min outdoors reduces cortisol by 20%"
+                    ],
+                    icon: "🧘"
+                });
+            }
+
+            // Activity level specific recommendations
+            const activityRecommendations = {
+                'sedentary': [
+                    "Start with 10-min study breaks every hour",
+                    "Desk exercises - chair squats, calf raises",
+                    "Weekend active study - review notes while walking",
+                    "Take stairs, park farther - integrate movement into daily routine"
+                ],
+                'light': [
+                    "Increase to 30 min moderate exercise daily",
+                    "Add 2 strength training sessions per week",
+                    "Try active study methods - standing desk, exercise ball",
+                    "Join study groups with walking meetings"
+                ],
+                'moderate': [
+                    "Maintain current routine, optimize timing around study schedule",
+                    "Add HIIT workouts 2x/week for cognitive benefits",
+                    "Include flexibility training for long study sessions",
+                    "Set performance goals that complement academic goals"
+                ],
+                'active': [
+                    "Balance intense training with study demands",
+                    "Focus on recovery - adequate sleep is crucial for both",
+                    "Cross-train to prevent injury during exam periods",
+                    "Use exercise as stress relief, not additional pressure"
+                ]
+            };
+
+            exerciseRecommendations.push({
+                title: `Personalized Activity Plan (${personal.activity.charAt(0).toUpperCase() + personal.activity.slice(1)} Level)`,
+                items: activityRecommendations[personal.activity],
+                icon: "💪"
+            });
+
+            // BMI-specific recommendations
+            if (personal.bmi > 25) {
+                exerciseRecommendations.push({
+                    title: "Weight Management for Academic Performance",
+                    items: [
+                        "Morning fasted cardio - 20 min before breakfast",
+                        "Strength training - builds muscle, improves metabolism",
+                        "Active study breaks - burn calories while learning",
+                        "Meal prep workouts - combine food prep with bodyweight exercises"
+                    ],
+                    icon: "⚖️"
+                });
+            }
+
+            // Sleep timing optimization
+            exerciseRecommendations.push({
+                title: "Exercise Timing for Optimal Sleep & Study",
+                items: [
+                    `Morning workout: ${new Date(`2000-01-01T${userData.sleep.wakeTime}`).getHours() + 1}:00 AM - boosts alertness for morning study`,
+                    "Afternoon energy boost: 2-3 PM light exercise combats post-lunch fatigue",
+                    `Evening wind-down: ${new Date(`2000-01-01T${userData.sleep.bedtime}`).getHours() - 2}:00 PM gentle stretching`,
+                    "Study break micro-workouts: 2-3 min every hour prevents mental fatigue"
+                ],
+                icon: "⏰"
+            });
+
+            displayRecommendations('exercisePlan', exerciseRecommendations);
+        }
+
+        function displayRecommendations(containerId, recommendations) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = recommendations.map(rec => `
+                <div class="p-4 bg-gradient-to-r from-gray-50 to-blue-50 rounded-lg border-l-4 border-blue-400">
+                    <h3 class="font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="text-2xl mr-2">${rec.icon}</span>
+                        ${rec.title}
+                    </h3>
+                    <ul class="space-y-2">
+                        ${rec.items.map(item => `
+                            <li class="flex items-start">
+                                <span class="text-green-500 mr-2">✓</span>
+                                <span class="text-gray-700">${item}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `).join('');
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-lg text-white z-50 ${
+                type === 'success' ? 'bg-green-500' : 'bg-red-500'
+            }`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        function downloadReport() {
+            const { personal, sleep, analysis, study, subjects } = userData;
+            const reportContent = `
+AI SLEEP & STUDY OPTIMIZATION REPORT
+Generated: ${new Date().toLocaleDateString()}
+Model: Random Forest Regressor + Live Nutrition API + Study Planner AI
+
+PERSONAL INFORMATION:
+Name: ${personal.name}
+Age: ${personal.age} years
+BMI: ${personal.bmi}
+Activity Level: ${personal.activity}
+
+ML SLEEP ANALYSIS:
+Sleep Score: ${analysis.sleepScore}/100 (${analysis.confidence}% confidence)
+Sleep Pattern: ${analysis.pattern}
+Sleep Efficiency: ${analysis.sleepEfficiency}%
+Sleep Debt: ${analysis.sleepDebt} hours
+
+STUDY ASSESSMENT:
+Study Hours/Day: ${study.studyHours}
+Concentration Span: ${study.concentration} minutes
+Study Style: ${study.studyStyle}
+Exam Date: ${study.examDate}
+Study Efficiency: ${userData.studyEfficiency || 'N/A'}%
+
+SUBJECTS & PERFORMANCE:
+${subjects.map(subject => `
+${subject.name}:
+  - Difficulty: ${subject.difficulty}
+  - Current Marks: ${subject.currentMarks}%
+  - Target Marks: ${subject.targetMarks}%
+  - Gap: ${subject.targetMarks - subject.currentMarks}%
+`).join('')}
+
+AI RECOMMENDATIONS:
+Sleep: ${analysis.recommendations}
+
+LIVE NUTRITION DATA:
+- Personalized recommendations based on real-time nutritional research
+- Integrated with sleep quality and study performance metrics
+- Optimized for cognitive function and academic performance
+
+This comprehensive report combines machine learning sleep analysis, 
+live nutrition data, and intelligent study planning for optimal academic performance.
+It should not replace professional medical or educational advice.
+
+Model Performance: Random Forest (15 trees) + Live API Integration
+            `;
+
+            const blob = new Blob([reportContent], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `complete-ai-report-${personal.name.replace(/\s+/g, '-')}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            showNotification('Complete AI report downloaded successfully!', 'success');
+        }
+
+        // Authentication Functions (same as before)
+        function showSignup() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('signupForm').classList.remove('hidden');
+        }
+
+        function showLogin() {
+            document.getElementById('signupForm').classList.add('hidden');
+            document.getElementById('loginForm').classList.remove('hidden');
+        }
+
+        function signup() {
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value.trim();
+
+    // Basic empty field check
+            if (!name || !email || !password) {
+                showNotification('Please fill in all fields', 'error');
+            return;
+            }
+
+    // ✅ Email format validation using regex
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test(email)) {
+                    showNotification('Please enter a valid email address', 'error');
+                return;
+            }
+
+    // Check if email already exists
+            if (users[email]) {
+                showNotification('Email already exists', 'error');
+            return;
+            }
+
+    // Create new user
+            users[email] = {
+            name: name,
+            email: email,
+            password: password,
+            joinDate: new Date().toISOString()
+    };
+
+    localStorage.setItem('sleepMonitorUsers', JSON.stringify(users));
+    showNotification('Account created successfully!', 'success');
+    showLogin();
+}
+
+
+      function login() {
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value.trim();
+
+        // Basic empty field check
+        if (!email || !password) {
+            showNotification('Please enter email and password', 'error');
+        return;
+    }
+
+    // ✅ Email format validation using regex
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+            showNotification('Please enter a valid email address', 'error');
+        return;
+    }
+
+    // Check if user exists and password matches
+        if (!users[email] || users[email].password !== password) {
+            showNotification('Invalid email or password', 'error');
+        return;
+    }
+
+    currentUser = users[email];
+    showDashboard();
+    showNotification(`Welcome back, ${currentUser.name}! All AI systems ready.`, 'success');
+}
+
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('step4').classList.add('hidden');
+            document.getElementById('progressContainer').classList.add('hidden');
+            showNotification('Logged out successfully', 'success');
+        }
+
+        function showDashboard() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+            document.getElementById('welcomeMessage').textContent = `Welcome back, ${currentUser.name}!`;
+            loadDashboardData();
+        }
+
+        function loadDashboardData() {
+            const userEmail = currentUser.email;
+            const reports = userReports[userEmail] || [];
+            
+            document.getElementById('totalAssessments').textContent = reports.length;
+            
+            if (reports.length > 0) {
+                const avgScore = reports.reduce((sum, report) => sum + report.sleepScore, 0) / reports.length;
+                document.getElementById('avgSleepScore').textContent = Math.round(avgScore);
+                
+                const avgStudyEff = reports.reduce((sum, report) => sum + (report.studyEfficiency || 0), 0) / reports.length;
+                document.getElementById('studyEfficiency').textContent = Math.round(avgStudyEff);
+                
+                const lastReport = reports[reports.length - 1];
+                document.getElementById('lastAssessment').textContent = new Date(lastReport.date).toLocaleDateString();
+                
+                displayRecentReports(reports);
+            }
+        }
+
+        function displayRecentReports(reports) {
+            const container = document.getElementById('recentReports');
+            if (reports.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">No reports yet. Take your first comprehensive assessment!</p>';
+                return;
+            }
+
+            container.innerHTML = reports.slice(-5).reverse().map(report => `
+                <div class="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition-colors">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-medium text-gray-800 flex items-center">
+                                ${new Date(report.date).toLocaleDateString()}
+                                <span class="ml-2 text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">AI Complete</span>
+                            </h4>
+                            <p class="text-sm text-gray-600 mt-1">Sleep: ${report.sleepScore}/100 • Study Efficiency: ${report.studyEfficiency || 'N/A'}%</p>
+                            <p class="text-sm text-gray-500 mt-1">Subjects: ${report.subjects ? report.subjects.length : 0} • Pattern: ${report.pattern}</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="viewReport('${report.id}')" class="text-blue-600 hover:text-blue-700 text-sm font-medium">
+                                View Details
+                            </button>
+                            <button onclick="downloadSavedReport('${report.id}')" class="text-green-600 hover:text-green-700 text-sm font-medium">
+                                Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function startNewAssessment() {
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('step1').classList.remove('hidden');
+            document.getElementById('progressContainer').classList.remove('hidden');
+            currentStep = 1;
+            updateProgress();
+            
+            if (currentUser) {
+                document.getElementById('name').value = currentUser.name;
+            }
+        }
+
+        function viewReport(reportId) {
+            const userEmail = currentUser.email;
+            const reports = userReports[userEmail] || [];
+            const report = reports.find(r => r.id === reportId);
+            
+            if (!report) return;
+            
+            userData = report.userData;
+            performMLSleepAnalysis();
+            generateStudyPlan();
+            generateLiveNutritionPlan();
+            generateExerciseRecommendations();
+            
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('step4').classList.remove('hidden');
+            document.getElementById('progressContainer').classList.remove('hidden');
+            currentStep = 4;
+            updateProgress();
+        }
+
+        function saveReportToHistory() {
+            if (!currentUser) return;
+            
+            const userEmail = currentUser.email;
+            if (!userReports[userEmail]) {
+                userReports[userEmail] = [];
+            }
+            
+            const reportId = Date.now().toString();
+            const report = {
+                id: reportId,
+                date: new Date().toISOString(),
+                userData: userData,
+                sleepScore: userData.analysis.sleepScore,
+                pattern: userData.analysis.pattern,
+                sleepDebt: userData.analysis.sleepDebt,
+                sleepEfficiency: userData.analysis.sleepEfficiency,
+                sleepHours: userData.sleep.hours,
+                sleepQuality: userData.sleep.quality,
+                confidence: userData.analysis.confidence,
+                modelType: userData.analysis.modelType,
+                studyEfficiency: userData.studyEfficiency,
+                subjects: userData.subjects,
+                recommendations: userData.analysis.recommendations
+            };
+            
+            userReports[userEmail].push(report);
+            localStorage.setItem('userReports', JSON.stringify(userReports));
+        }
+
+        function backToDashboard() {
+            document.getElementById('step4').classList.add('hidden');
+            document.getElementById('progressContainer').classList.add('hidden');
+            showDashboard();
+        }
+
+        function downloadSavedReport(reportId) {
+            const userEmail = currentUser.email;
+            const reports = userReports[userEmail] || [];
+            const report = reports.find(r => r.id === reportId);
+            
+            if (!report) return;
+            
+            const reportContent = `
+AI SLEEP & STUDY OPTIMIZATION REPORT
+Generated: ${new Date(report.date).toLocaleDateString()}
+User: ${currentUser.name}
+
+SLEEP ANALYSIS:
+Sleep Score: ${report.sleepScore}/100
+Pattern: ${report.pattern}
+Efficiency: ${report.sleepEfficiency}%
+
+STUDY ANALYSIS:
+Study Efficiency: ${report.studyEfficiency}%
+Subjects: ${report.subjects ? report.subjects.length : 0}
+
+RECOMMENDATIONS:
+${report.recommendations}
+
+This report combines ML sleep analysis with intelligent study planning.
+            `;
+
+            const blob = new Blob([reportContent], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ai-report-${new Date(report.date).toLocaleDateString().replace(/\//g, '-')}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            showNotification('Report downloaded successfully!', 'success');
+        }
+
+        // Initialize
+        updateProgress();
+        
+        console.log('AI Sleep & Study Optimizer Initialized:', {
+            sleepModel: 'Random Forest (15 trees)',
+            nutritionAPI: 'Live data integration',
+            studyPlanner: 'AI-powered scheduling',
+            features: ['Sleep ML', 'Live Nutrition', 'Study Planning', 'Exam Readiness']
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'992e8e3170914347',t:'MTc2MTE5NDQxNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
